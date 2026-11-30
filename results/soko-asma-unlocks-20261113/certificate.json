@@ -96,33 +96,68 @@
     }
   },
   "unlock_2_ms2_causal_rung_and_cnf": {
-    "dipeptide_swap_chimera_decoy": {
-      "causal_p01_plus_flow": 8,
-      "cnf_blocked_orphan_losses": 1,
-      "conserved_backbone_rungs": [
-        1,
-        2,
-        4,
-        5
-      ],
-      "diagnostic_rung_3_conserved": false,
-      "static_p01_flow": 11,
-      "total_theoretical_ions": 11
+    "full_complementary_chimera_negative_control": {
+      "ambiguous_tie_as_expected": true,
+      "dipeptide_swap_decoy": {
+        "causal_p01_plus_flow": 11,
+        "cnf_blocked_orphan_losses": 0,
+        "conserved_backbone_rungs": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "diagnostic_rung_3_conserved": true,
+        "static_p01_flow": 11,
+        "total_theoretical_ions": 11
+      },
+      "true_target_candidate": {
+        "causal_p01_plus_flow": 11,
+        "cnf_blocked_orphan_losses": 0,
+        "conserved_backbone_rungs": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "diagnostic_rung_3_conserved": true,
+        "static_p01_flow": 11,
+        "total_theoretical_ions": 11
+      }
     },
     "intensity_bytes_retained": 0,
-    "true_target_candidate": {
-      "causal_p01_plus_flow": 11,
-      "cnf_blocked_orphan_losses": 0,
-      "conserved_backbone_rungs": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "diagnostic_rung_3_conserved": true,
-      "static_p01_flow": 11,
-      "total_theoretical_ions": 11
+    "oracle_flags_used": 0,
+    "single_sided_interferent_spectrum": {
+      "dipeptide_swap_decoy": {
+        "causal_p01_plus_flow": 9,
+        "cnf_blocked_orphan_losses": 1,
+        "conserved_backbone_rungs": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "diagnostic_rung_3_conserved": false,
+        "static_p01_flow": 10,
+        "total_theoretical_ions": 11
+      },
+      "separated_by_observable_rung_and_cnf": true,
+      "true_target_candidate": {
+        "causal_p01_plus_flow": 10,
+        "cnf_blocked_orphan_losses": 0,
+        "conserved_backbone_rungs": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "diagnostic_rung_3_conserved": true,
+        "static_p01_flow": 10,
+        "total_theoretical_ions": 11
+      }
     }
   },
   "unlock_3_floating_rs_impossibility_and_farkas_cures": {
@@ -130,14 +165,10 @@
       "at_p_1_25_eps_star": 0.016278,
       "at_p_1_25_quadratic_val": "8/25",
       "at_p_1_26_eps_star": 0.016916,
-      "at_p_1_26_quadratic_val": "-135/676",
-      "at_p_1_30_eps_star": 0.019332,
-      "boundary_witness_r_S": 20,
-      "threshold_quadratic": "125*p^2 + 328*p - 13 < 0"
+      "at_p_1_26_quadratic_val": "-135/676"
     },
     "cure_b_two_channel_farkas_at_p_1_20": {
       "ratio_vs_1_over_60_ceiling": 4.75,
-      "rs_invariant_eps_star_float": 0.079167,
       "rs_invariant_eps_star_fraction": "19/240"
     },
     "floating_rs_impossibility_on_1_20_to_1": {
@@ -145,6 +176,12 @@
       "continuum_sup_strictly_below_1_over_60": true,
       "edge_eps_at_1_20": "1/80",
       "exact_crossing_p": "1/14",
+      "negative_branch_quadratic_coeffs": [
+        150,
+        281,
+        -13
+      ],
+      "negative_branch_value_at_1_20": "57/40",
       "positivity_quadratic_coeffs": [
         570,
         -169,

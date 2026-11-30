@@ -17,16 +17,16 @@
     },
     {
       "artifact_paths": [],
-      "canonical_sha256": "2240f017ee8ecbc1d7fc75254e05d106eed090eaa4b639cb1df63fed2163694d",
+      "canonical_sha256": "4be74534bccf96b4ca14cbaac6fa261370f29c260424d176b4117399a8fdfd2a",
       "certificate_paths": [],
       "id": "V02",
       "label": "VERIFIED",
       "recheck_commands": [
         "python3 -m unittest discover -s tests -v"
       ],
-      "row_text": "| V02 | The full Python `unittest` suite passes with no failures in a **git checkout** (`562` cases, all run). Without a matching git top level (source archive without ``.git``, or the same tree nested inside another repository), the same command **fails 2** cases that need this project's git history: the committed audit replay (`test_audit_checkers.test_committed_audit_replays`) and the current-tree hash check (`test_implementation_hashes.test_current_tree_passes`), and **skips 6** cases that need the same history | `python3 -m unittest discover -s tests -v` |",
+      "row_text": "| V02 | The full Python `unittest` suite passes with no failures in a **git checkout** (`566` cases, all run). Without a matching git top level (source archive without ``.git``, or the same tree nested inside another repository), the same command **fails 2** cases that need this project's git history: the committed audit replay (`test_audit_checkers.test_committed_audit_replays`) and the current-tree hash check (`test_implementation_hashes.test_current_tree_passes`), and **skips 6** cases that need the same history | `python3 -m unittest discover -s tests -v` |",
       "source_ids": [],
-      "statement": "The full Python `unittest` suite passes with no failures in a **git checkout** (`562` cases, all run). Without a matching git top level (source archive without ``.git``, or the same tree nested inside another repository), the same command **fails 2** cases that need this project's git history: the committed audit replay (`test_audit_checkers.test_committed_audit_replays`) and the current-tree hash check (`test_implementation_hashes.test_current_tree_passes`), and **skips 6** cases that need the same history"
+      "statement": "The full Python `unittest` suite passes with no failures in a **git checkout** (`566` cases, all run). Without a matching git top level (source archive without ``.git``, or the same tree nested inside another repository), the same command **fails 2** cases that need this project's git history: the committed audit replay (`test_audit_checkers.test_committed_audit_replays`) and the current-tree hash check (`test_implementation_hashes.test_current_tree_passes`), and **skips 6** cases that need the same history"
     },
     {
       "artifact_paths": [],
@@ -1709,7 +1709,7 @@
         "python3 results/formal-synthesis-2026-11-13/verify.py",
         "python3 -m unittest tests.test_formal_synthesis -v"
       ],
-      "row_text": "| V49 | VERIFIED | Exact-rational search over 3,630 lattice nodes proves zero canonical unmodified C-terminal suffixes lie in [309.9772, 310.1273] Da for Scan 23848 peak #3, and the 173 retained peaks partition into four disjoint sets of 12, 8, 19 and 134 peaks | `python3 results/formal-synthesis-2026-11-13/verify.py`; `python3 -m unittest tests.test_formal_synthesis -v`. [Proof and report](results/formal-synthesis-2026-11-13/PROOF.md). The 19-peak set is read as a co-isolated ladder only as a hypothesis, not an identification; the spectrum link is not independent spectrum validation. |",
+      "row_text": "| V49 | VERIFIED | Exact-rational search over 3,630 lattice nodes proves zero canonical unmodified C-terminal suffixes lie in [309.9772, 310.1273] Da for Scan 23848 peak #3, and the 173 retained peaks partition into four disjoint sets of 12, 8, 19 and 134 peaks | `python3 results/formal-synthesis-2026-11-13/verify.py`; `python3 -m unittest tests.test_formal_synthesis -v`. [Proof and report](results/formal-synthesis-2026-11-13/PROOF.md). The independent verifier reconstructs the four peak-index sets and checks exact cardinalities, pairwise disjointness and full coverage. The 19-peak set is read as a co-isolated ladder only as a hypothesis, not an identification; the spectrum link is not independent spectrum validation. |",
       "source_ids": [],
       "statement": "Exact-rational search over 3,630 lattice nodes proves zero canonical unmodified C-terminal suffixes lie in [309.9772, 310.1273] Da for Scan 23848 peak #3, and the 173 retained peaks partition into four disjoint sets of 12, 8, 19 and 134 peaks"
     },
@@ -1747,7 +1747,7 @@
       "artifact_paths": [
         "tools/verify_soko_asma_unlocks.py"
       ],
-      "canonical_sha256": "d0472abdba39ce1f72e639c2dc392ccdf457e7563816103fe9e608094a0e23c2",
+      "canonical_sha256": "0f88d655736ba0da3d23ee0f4167a18bdcd2fd8c378c5ab3b2eefcda1498578a",
       "certificate_paths": [],
       "id": "V52",
       "label": "VERIFIED",
@@ -1755,9 +1755,9 @@
         "python3 tools/verify_soko_asma_unlocks.py",
         "python3 -m unittest tests.test_soko_asma_unlocks -v"
       ],
-      "row_text": "| V52 | VERIFIED | The stdlib verifier replays the synthetic floating-r_S = 19 continuum impossibility (discriminant -10199, half-gap below 1/60 on p in [1/20, 1]) with the 19/240 Farkas remedy and the 11/11-vs-8/11 causal MS2 tiebreak at 0 retained peak-intensity bytes | `python3 tools/verify_soko_asma_unlocks.py`; `python3 -m unittest tests.test_soko_asma_unlocks -v`. [Record](docs/research/soko-phase-transition-and-floating-rs-proofs.md). Synthetic fixtures only; no study data, no clinical result. |",
+      "row_text": "| V52 | VERIFIED | The stdlib verifier checks the synthetic floating-r_S = 19 continuum impossibility (discriminant -10199, half-gap below 1/60 on p in [1/20, 1]) with exact polynomial and both-sign-branch checks, replays the 19/240 Farkas remedy and the 10/10-static-to-10-vs-9 causal MS2 tiebreak, and confirms the 11/11 full-chimera negative control at 0 retained peak-intensity bytes | `python3 tools/verify_soko_asma_unlocks.py`; `python3 -m unittest tests.test_soko_asma_unlocks -v`. [Record](docs/research/soko-phase-transition-and-floating-rs-proofs.md). Synthetic fixtures only; no study data, no clinical result. |",
       "source_ids": [],
-      "statement": "The stdlib verifier replays the synthetic floating-r_S = 19 continuum impossibility (discriminant -10199, half-gap below 1/60 on p in [1/20, 1]) with the 19/240 Farkas remedy and the 11/11-vs-8/11 causal MS2 tiebreak at 0 retained peak-intensity bytes"
+      "statement": "The stdlib verifier checks the synthetic floating-r_S = 19 continuum impossibility (discriminant -10199, half-gap below 1/60 on p in [1/20, 1]) with exact polynomial and both-sign-branch checks, replays the 19/240 Farkas remedy and the 10/10-static-to-10-vs-9 causal MS2 tiebreak, and confirms the 11/11 full-chimera negative control at 0 retained peak-intensity bytes"
     },
     {
       "artifact_paths": [],
@@ -1791,7 +1791,7 @@
     "PROVEN": 0,
     "VERIFIED": 50
   },
-  "ledger_sha256": "e5abbdbc2ca7aa911725ec0fbb381c51e0139d8a7c77fdb901461a51e2b16690",
+  "ledger_sha256": "5d2efc0b9094d8fac9a6858cc59152ef11e3f70de3783078c3f20f0e0dc73720",
   "schema_version": 1,
   "source": "CLAIMS.md"
 }
