@@ -17,16 +17,16 @@
     },
     {
       "artifact_paths": [],
-      "canonical_sha256": "ec69fd81892d5333367788a44bb7cf2a6ef4fe81e1e7efa19ddd9b48a60166be",
+      "canonical_sha256": "2a4b29f3622dc7ffc6321eb5941a2872e1ab5318ae6efed5c95e8c76a722a7c1",
       "certificate_paths": [],
       "id": "V02",
       "label": "VERIFIED",
       "recheck_commands": [
         "python3 -m unittest discover -s tests -v"
       ],
-      "row_text": "| V02 | The full Python `unittest` suite passes with no failures in a **git checkout** (`582` cases, all run). Without a matching git top level (source archive without ``.git``, or the same tree nested inside another repository), the same command **fails 2** cases that need this project's git history: the committed audit replay (`test_audit_checkers.test_committed_audit_replays`) and the current-tree hash check (`test_implementation_hashes.test_current_tree_passes`), and **skips 6** cases that need the same history | `python3 -m unittest discover -s tests -v` |",
+      "row_text": "| V02 | The full Python `unittest` suite passes with no failures in a **git checkout** (`584` cases, all run). Without a matching git top level (source archive without ``.git``, or the same tree nested inside another repository), the same command **fails 2** cases that need this project's git history: the committed audit replay (`test_audit_checkers.test_committed_audit_replays`) and the current-tree hash check (`test_implementation_hashes.test_current_tree_passes`), and **skips 6** cases that need the same history | `python3 -m unittest discover -s tests -v` |",
       "source_ids": [],
-      "statement": "The full Python `unittest` suite passes with no failures in a **git checkout** (`582` cases, all run). Without a matching git top level (source archive without ``.git``, or the same tree nested inside another repository), the same command **fails 2** cases that need this project's git history: the committed audit replay (`test_audit_checkers.test_committed_audit_replays`) and the current-tree hash check (`test_implementation_hashes.test_current_tree_passes`), and **skips 6** cases that need the same history"
+      "statement": "The full Python `unittest` suite passes with no failures in a **git checkout** (`584` cases, all run). Without a matching git top level (source archive without ``.git``, or the same tree nested inside another repository), the same command **fails 2** cases that need this project's git history: the committed audit replay (`test_audit_checkers.test_committed_audit_replays`) and the current-tree hash check (`test_implementation_hashes.test_current_tree_passes`), and **skips 6** cases that need the same history"
     },
     {
       "artifact_paths": [],
@@ -1832,7 +1832,7 @@
     "PROVEN": 0,
     "VERIFIED": 52
   },
-  "ledger_sha256": "8a3c300be861dc22bc2bb4ccc8a7e8f51eb69bd15ded3b40611240acce2639ad",
+  "ledger_sha256": "00aede1f9f4e8de07164ce5a08c451e16ea1f53cb1206bf953774b6922deb44c",
   "schema_version": 1,
   "source": "CLAIMS.md"
 }

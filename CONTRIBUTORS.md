@@ -143,6 +143,10 @@ checks of exclusions and constructive fits. Weft, Proven Commons, causal-dag-cer
 and quotient-lp-bounds informed the method. No code was imported from them.
 The internal checks do not constitute external scientific review.
 
+The December 2026 checker attribution fix and its regression tests were
+prepared with OpenAI Codex and GPT-6.3 Astra. The review compared the
+recorded checker with the command the audit actually ran.
+
 ## Prior work credited by name
 
 The **2026-11-13 synthetic compartment measurement-design experiment** was
