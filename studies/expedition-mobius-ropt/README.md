@@ -2,6 +2,11 @@
 
 **Status:** Author self-checked (cave expedition `AUDIT-002`/`AUDIT-006R` labels are external to this repo; no ledger row). Novelty `N0` (textbook Möbius invariance; bound derivation is a docstring sketch plus seeded property tests). Exact decision paths are zero-float rational (`fractions.Fraction`, pure Python 3 stdlib); Check 5's transcendental `r_eff` comparison alone uses `float` with a `1e-12` tolerance and is `sampled`, not exact. All inputs are invented: no project-asma spectrum, peak list, patient value or study value enters the script. [`tests/test_expedition_study.py`](../../tests/test_expedition_study.py) replays the cross-ratio limits and trace-slack crossings quoted below in exact fractions, independently of the script, and checks the script's printed values. It does not check the bound's proof, and there is no in-repo second checker of the bound or of the trial counts in Checks 1–9. The [scope and provenance notes](#scope-and-provenance-2026-11-24) take precedence over the imported script's docstring and printed labels.
 
+**12 December follow-up.** [Readout feasibility](../../docs/research/readout-feasibility.md)
+asks how closely a constant curve can fit all four varying-selection readings
+when calibration is uncertain. It gives a distinct comparison from the scalar
+cross-ratio perturbations below.
+
 ## Summary of Exact Results
 
 [`optimal_inertia_rank.py`](./optimal_inertia_rank.py) provides two exact-rational instruments (zero-float on exact decision paths), framed around `Foundation-0/project-asma`'s two-compartment model and a hypothetical chimeric-spectrum question. Both run on invented inputs:
