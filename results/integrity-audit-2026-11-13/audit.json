@@ -595,10 +595,22 @@
       "run_executed": true,
       "run_exit_zero": true,
       "runs_offline": true
+    },
+    {
+      "certificate_path": "registries/c20-partition-moments.json",
+      "checker": "tools/c20_partition_moments.py",
+      "fails_on_tamper": "not-applicable",
+      "id": "V53",
+      "recheck_commands": [
+        "python3 tools/c20_partition_moments.py --check"
+      ],
+      "run_executed": true,
+      "run_exit_zero": true,
+      "runs_offline": true
     }
   ],
-  "generated_utc": "2026-11-30T04:33:49.603682+00:00",
-  "ledger_sha256": "5d2efc0b9094d8fac9a6858cc59152ef11e3f70de3783078c3f20f0e0dc73720",
+  "generated_utc": "2026-12-12T22:15:26.929587+00:00",
+  "ledger_sha256": "fb680b0375d0444709beedfc0faae90312e81d82fee88953b3c7f732bdea577d",
   "schema_version": 1,
   "summary": {
     "no_offline_checker": {
@@ -623,14 +635,14 @@
         "V35"
       ]
     },
-    "offline_ran_exit_zero": 33,
-    "offline_recheck_defined": 34,
+    "offline_ran_exit_zero": 34,
+    "offline_recheck_defined": 35,
     "skipped_heavy_recheck": [
       "V02"
     ],
     "tamper_applicable": 4,
     "tamper_fails_on_tamper": 4,
     "tamper_misses": [],
-    "verified_claims": 50
+    "verified_claims": 51
   }
 }

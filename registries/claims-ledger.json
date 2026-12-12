@@ -17,16 +17,16 @@
     },
     {
       "artifact_paths": [],
-      "canonical_sha256": "4be74534bccf96b4ca14cbaac6fa261370f29c260424d176b4117399a8fdfd2a",
+      "canonical_sha256": "7d35c27aab77f790d90107d30b278cf725f1994e008bcf16e1651674dd92c189",
       "certificate_paths": [],
       "id": "V02",
       "label": "VERIFIED",
       "recheck_commands": [
         "python3 -m unittest discover -s tests -v"
       ],
-      "row_text": "| V02 | The full Python `unittest` suite passes with no failures in a **git checkout** (`566` cases, all run). Without a matching git top level (source archive without ``.git``, or the same tree nested inside another repository), the same command **fails 2** cases that need this project's git history: the committed audit replay (`test_audit_checkers.test_committed_audit_replays`) and the current-tree hash check (`test_implementation_hashes.test_current_tree_passes`), and **skips 6** cases that need the same history | `python3 -m unittest discover -s tests -v` |",
+      "row_text": "| V02 | The full Python `unittest` suite passes with no failures in a **git checkout** (`575` cases, all run). Without a matching git top level (source archive without ``.git``, or the same tree nested inside another repository), the same command **fails 2** cases that need this project's git history: the committed audit replay (`test_audit_checkers.test_committed_audit_replays`) and the current-tree hash check (`test_implementation_hashes.test_current_tree_passes`), and **skips 6** cases that need the same history | `python3 -m unittest discover -s tests -v` |",
       "source_ids": [],
-      "statement": "The full Python `unittest` suite passes with no failures in a **git checkout** (`566` cases, all run). Without a matching git top level (source archive without ``.git``, or the same tree nested inside another repository), the same command **fails 2** cases that need this project's git history: the committed audit replay (`test_audit_checkers.test_committed_audit_replays`) and the current-tree hash check (`test_implementation_hashes.test_current_tree_passes`), and **skips 6** cases that need the same history"
+      "statement": "The full Python `unittest` suite passes with no failures in a **git checkout** (`575` cases, all run). Without a matching git top level (source archive without ``.git``, or the same tree nested inside another repository), the same command **fails 2** cases that need this project's git history: the committed audit replay (`test_audit_checkers.test_committed_audit_replays`) and the current-tree hash check (`test_implementation_hashes.test_current_tree_passes`), and **skips 6** cases that need the same history"
     },
     {
       "artifact_paths": [],
@@ -1760,6 +1760,27 @@
       "statement": "The stdlib verifier checks the synthetic floating-r_S = 19 continuum impossibility (discriminant -10199, half-gap below 1/60 on p in [1/20, 1]) with exact polynomial and both-sign-branch checks, replays the 19/240 Farkas remedy and the 10/10-static-to-10-vs-9 causal MS2 tiebreak, and confirms the 11/11 full-chimera negative control at 0 retained peak-intensity bytes"
     },
     {
+      "artifact_paths": [
+        "registries/c20-partition-moments.json",
+        "tools/c20_partition_moments.py"
+      ],
+      "canonical_sha256": "9a8638f986bf7584aa14ee3ae9e8034d0e4c3e6898b10ba40ccad25fec0b633c",
+      "certificate_paths": [
+        "registries/c20-partition-moments.json"
+      ],
+      "id": "V53",
+      "label": "VERIFIED",
+      "recheck_commands": [
+        "python3 tools/c20_partition_moments.py --check"
+      ],
+      "row_text": "| V53 | VERIFIED | Uniformly repartitioning fixed scores with the archived tie-free aggregates into five folds of 27 gives fold-mean variance 8074160673/121396806159200. The constructed issue #82 profile has different squared win counts and attains its own exact maximum 437/440. | `python3 tools/c20_partition_moments.py --check` · [Calculation and limits](docs/research/c20-partition-moments.md) · [Record](registries/c20-partition-moments.json) · S185–S188. Conditional split arithmetic only. C20 and the sampled tails remain unresolved. |",
+      "source_ids": [
+        "S185",
+        "S188"
+      ],
+      "statement": "Uniformly repartitioning fixed scores with the archived tie-free aggregates into five folds of 27 gives fold-mean variance 8074160673/121396806159200. The constructed issue #82 profile has different squared win counts and attains its own exact maximum 437/440."
+    },
+    {
       "artifact_paths": [],
       "canonical_sha256": "ae586735364aca9218a28a29fb229c490d73480a6007260935983b4f8f53111b",
       "certificate_paths": [],
@@ -1789,9 +1810,9 @@
     "CONJECTURE": 28,
     "KNOWN": 50,
     "PROVEN": 0,
-    "VERIFIED": 50
+    "VERIFIED": 51
   },
-  "ledger_sha256": "5d2efc0b9094d8fac9a6858cc59152ef11e3f70de3783078c3f20f0e0dc73720",
+  "ledger_sha256": "fb680b0375d0444709beedfc0faae90312e81d82fee88953b3c7f732bdea577d",
   "schema_version": 1,
   "source": "CLAIMS.md"
 }
