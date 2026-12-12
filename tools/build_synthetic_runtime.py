@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -32,6 +33,18 @@ def lock_path(platform: str) -> Path:
     return LOCKS[platform]
 
 
+def open_cran_source(url, package, name):
+    """CRAN moves superseded source releases out of the current index."""
+    try:
+        return urllib.request.urlopen(url, timeout=60)
+    except urllib.error.HTTPError as error:
+        current = "https://cran.r-project.org/src/contrib/"
+        if error.code != 404 or url != current + name or error.geturl() != url:
+            raise
+        error.close()
+        return urllib.request.urlopen(f"{current}Archive/{package}/{name}", timeout=60)
+
+
 def checked_archive(record, source_cache=None):
     name = f"{record['package']}_{record['version']}.tar.gz"
     if Path(name).name != name or not 0 < record["bytes"] < MAX_SOURCE_BYTES:
@@ -45,7 +58,7 @@ def checked_archive(record, source_cache=None):
         parsed = urllib.parse.urlsplit(record["url"])
         if parsed.scheme != "https" or parsed.hostname != "cran.r-project.org":
             raise ValueError(FAILURE)
-        with urllib.request.urlopen(record["url"], timeout=60) as response:
+        with open_cran_source(record["url"], record["package"], name) as response:
             if urllib.parse.urlsplit(response.geturl()).scheme != "https":
                 raise ValueError(FAILURE)
             body = response.read(record["bytes"] + 1)
