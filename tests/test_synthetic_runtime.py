@@ -9,6 +9,7 @@ import sys
 import tempfile
 import subprocess
 import unittest
+import urllib.error
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,6 +45,35 @@ class SyntheticRuntimeChecks(unittest.TestCase):
                 else:
                     with self.assertRaises(ValueError):
                         builder.checked_archive(self.record())
+
+        # Once CRAN moves a version, the same size, digest and HTTPS checks
+        # must hold on the archived response. Only a direct 404 may retry.
+        current = self.record()["url"]
+        archived = current.replace("/contrib/", "/contrib/Archive/abstract/")
+        for payload, final_url in ((b"test", archived), (b"fail", archived),
+                                   (b"testx", archived), (b"tes", archived),
+                                   (b"test", "http://cran.r-project.org/source")):
+            with self.subTest(archived=payload, final_url=final_url):
+                missing = urllib.error.HTTPError(current, 404, "missing", {}, None)
+                response = io.BytesIO(payload)
+                response.geturl = lambda: final_url
+                with mock.patch.object(builder.urllib.request, "urlopen",
+                                       side_effect=[missing, response]) as fetch:
+                    if payload == b"test" and final_url == archived:
+                        self.assertEqual(builder.checked_archive(self.record())[1], payload)
+                    else:
+                        with self.assertRaises(ValueError):
+                            builder.checked_archive(self.record())
+                self.assertEqual(fetch.call_args_list, [mock.call(current, timeout=60),
+                                                        mock.call(archived, timeout=60)])
+        for url, code, failed in ((current, 503, current), (archived, 404, archived),
+                                  (current, 404, archived)):
+            with self.subTest(url=url, code=code, failed=failed):
+                error = urllib.error.HTTPError(failed, code, "error", {}, None)
+                with mock.patch.object(builder.urllib.request, "urlopen", side_effect=error) as fetch:
+                    with self.assertRaises(urllib.error.HTTPError):
+                        builder.checked_archive(dict(self.record(), url=url))
+                    fetch.assert_called_once_with(url, timeout=60)
 
     def test_rejects_unexpected_source_hosts_or_paths(self):
         for changed in ({"url": "http://cran.r-project.org/source"},

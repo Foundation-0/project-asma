@@ -252,6 +252,15 @@ tested locally; no image or third-party source archive is redistributed here.
 Package notices remain applicable to any later runtime distribution. No project
 license grant has been added.
 
+On 12 December 2026 the current CRAN URL for RcppEigen 0.3.4.0.2
+returned HTTP 404. The [official archive](https://cran.r-project.org/src/contrib/Archive/RcppEigen/RcppEigen_0.3.4.0.2.tar.gz)
+matched all 1,761,745 pinned bytes by SHA-256. On a direct 404 for a
+current CRAN source, the builder now tries the same release in that
+package's archive once. Both paths enforce the original size and digest.
+A mismatched download or cache entry still stops the build. Both platform
+locks and the original validation hashes remain unchanged. The registry
+drift records identify the earlier builder and test revisions.
+
 The builder downloads only the declared public software archives, verifies them,
 and compiles with build-step networking disabled. Execution uses the local
 Docker daemon, a read-only root and checkout, disabled network, dropped Linux
