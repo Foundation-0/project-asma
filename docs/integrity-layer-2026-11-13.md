@@ -6,7 +6,15 @@ This note records an offline bookkeeping layer for the public claims ledger. It 
 
 1. **Claims ledger export** — `tools/export_claims_ledger.py` writes `registries/claims-ledger.json` with one record per labelled claim (identifier, label, statement, cited source ids, re-check commands, linked certificate paths, canonical SHA-256). `python3 tools/export_claims_ledger.py --check` fails when the committed export is stale.
 2. **SHA-256 manifests** — `tools/check_sha256_manifests.py` replays every `SHA256SUMS` under `results/` and recomputes digest-bound `certificate_sha256` fields in registry JSON.
-3. **Checker audit** — `tools/audit_checkers.py` walks VERIFIED claims in the ledger export, runs deduplicated offline re-check commands, and probes digest-bound certificates for tamper sensitivity. The frozen report is `results/integrity-audit-2026-11-13/audit.json`; `results/integrity-audit-2026-11-13/verify.py` replays it.
+3. **Checker audit** — `tools/audit_checkers.py` selects the first offline command for each VERIFIED claim. It runs each selected command once and reuses its result across claims. It also probes eligible digest-bound certificates for tamper sensitivity. The frozen report is `results/integrity-audit-2026-11-13/audit.json`. Run `results/integrity-audit-2026-11-13/verify.py` to replay it.
+
+The `checker` field identifies a recognized script in the command that ran.
+The `recheck_commands` list retains later commands for reference. For example,
+V45 and V46 share the result of `tools/analyze_soko_weft_discriminators.py --check`.
+The audit gives no evidence that their separately listed verifier ran.
+For a recursive self-check or the full test suite, the audit flags the skip,
+records `run_executed: false` and `run_exit_zero: null`, and leaves `checker`
+empty. It never substitutes a later command.
 
 ## V37 and V38 offline replay
 
