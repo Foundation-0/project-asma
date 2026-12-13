@@ -50,6 +50,7 @@ clinical validity, or improved patient outcomes.
 | [Held-out evaluation tools](docs/heldout-evaluation.md) | Original evaluation code tested on artificial cases, with patient separation and paired comparisons |
 | [Independent progress](docs/pilot-001-independent-progress.md) | Matrix-header diagnostic, score lineage and concrete supplement-legend mismatch |
 | [Exact variation from changing folds](docs/research/c20-partition-moments.md) | Fixed-score split variance, a separate constructed maximum, and what the two summaries leave unresolved |
+| [When calibration hides a change in selection](docs/research/readout-feasibility.md) | Exact error thresholds for fitting four invented readings under two measurement models |
 | [Preprocessing provenance](docs/pilot-001-preprocessing-provenance.md) | Located transformations, replicate-averaging example and unresolved execution history |
 | [Public-input reconstruction contract](protocols/pilot-001-independent-reconstruction.md) | Prospective discovery-only requirements and stop rules |
 | [Code-audit addendum — 2026-10-24](docs/pilot-001-code-audit-addendum.md) | Static code findings beyond the earlier audit, reconciled with it |

@@ -607,10 +607,22 @@
       "run_executed": true,
       "run_exit_zero": true,
       "runs_offline": true
+    },
+    {
+      "certificate_path": "registries/readout-feasibility.json",
+      "checker": null,
+      "fails_on_tamper": "not-applicable",
+      "id": "V54",
+      "recheck_commands": [
+        "python3 -m unittest tests.test_readout_feasibility -v"
+      ],
+      "run_executed": true,
+      "run_exit_zero": true,
+      "runs_offline": true
     }
   ],
-  "generated_utc": "2026-12-12T22:15:26.929587+00:00",
-  "ledger_sha256": "fb680b0375d0444709beedfc0faae90312e81d82fee88953b3c7f732bdea577d",
+  "generated_utc": "2026-12-12T22:17:52.632140+00:00",
+  "ledger_sha256": "8a3c300be861dc22bc2bb4ccc8a7e8f51eb69bd15ded3b40611240acce2639ad",
   "schema_version": 1,
   "summary": {
     "no_offline_checker": {
@@ -635,14 +647,14 @@
         "V35"
       ]
     },
-    "offline_ran_exit_zero": 34,
-    "offline_recheck_defined": 35,
+    "offline_ran_exit_zero": 35,
+    "offline_recheck_defined": 36,
     "skipped_heavy_recheck": [
       "V02"
     ],
     "tamper_applicable": 4,
     "tamper_fails_on_tamper": 4,
     "tamper_misses": [],
-    "verified_claims": 51
+    "verified_claims": 52
   }
 }

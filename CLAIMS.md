@@ -15,7 +15,7 @@ reviewed unless explicitly stated. Software checks on **synthetic or fixture inp
 are VERIFIED for software behaviour only; they are **not** independently reproduced
 on study data and do not establish clinical performance.
 
-**Counts (2026-12-12):** PROVEN **0** · VERIFIED **51** · KNOWN **50** · CONJECTURE **28**
+**Counts (2026-12-12):** PROVEN **0** · VERIFIED **52** · KNOWN **50** · CONJECTURE **28**
 
 ---
 
@@ -34,7 +34,7 @@ execution context where noted in [AGENTS.md](AGENTS.md).
 | ID | Claim | Re-check |
 | --- | --- | --- |
 | V01 | Registry JSON schema and cross-references validate offline | `python3 tools/validate.py` |
-| V02 | The full Python `unittest` suite passes with no failures in a **git checkout** (`575` cases, all run). Without a matching git top level (source archive without ``.git``, or the same tree nested inside another repository), the same command **fails 2** cases that need this project's git history: the committed audit replay (`test_audit_checkers.test_committed_audit_replays`) and the current-tree hash check (`test_implementation_hashes.test_current_tree_passes`), and **skips 6** cases that need the same history | `python3 -m unittest discover -s tests -v` |
+| V02 | The full Python `unittest` suite passes with no failures in a **git checkout** (`582` cases, all run). Without a matching git top level (source archive without ``.git``, or the same tree nested inside another repository), the same command **fails 2** cases that need this project's git history: the committed audit replay (`test_audit_checkers.test_committed_audit_replays`) and the current-tree hash check (`test_implementation_hashes.test_current_tree_passes`), and **skips 6** cases that need the same history | `python3 -m unittest discover -s tests -v` |
 | V03 | **181** R test assertions pass on **synthetic fixtures** (41 input, 88 core, 52 model) | [Synthetic validation commands](docs/pilot-001-synthetic-validation.md#commands) |
 | V04 | Full **100-repeat** synthetic model pipeline completes on abstract fixtures | Same synthetic validation doc (pinned container) |
 | V05 | Source-adapter **19** R bridge assertions pass on **generated XLSX/matrix fixtures** | [Source-adapter commands](docs/pilot-001-source-adapter.md#commands-and-continuation) |
@@ -282,6 +282,7 @@ and do **not** substitute for study-data execution.
 | ID | Label | Statement | Evidence and limits |
 | --- | --- | --- | --- |
 | V53 | VERIFIED | Uniformly repartitioning fixed scores with the archived tie-free aggregates into five folds of 27 gives fold-mean variance 8074160673/121396806159200. The constructed issue #82 profile has different squared win counts and attains its own exact maximum 437/440. | `python3 tools/c20_partition_moments.py --check` · [Calculation and limits](docs/research/c20-partition-moments.md) · [Record](registries/c20-partition-moments.json) · S185–S188. Conditional split arithmetic only. C20 and the sampled tails remain unresolved. |
+| V54 | VERIFIED | For the four invented changing-selection readings in V50, fitting any single constant selection and conversion curve to the entire vector requires a maximum absolute error between 0.008499241 and 0.008499242 under a probability channel, or between 0.001586417 and 0.001586418 with a shared raw offset. | `python3 -m unittest tests.test_readout_feasibility -v` · [Calibration tradeoff and scope](docs/research/readout-feasibility.md) · [Rational witnesses](registries/readout-feasibility.json) · S189–S192. Fixed synthetic vector. No assay or mechanism validated. |
 
 ## What this ledger does not claim
 

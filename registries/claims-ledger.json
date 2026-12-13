@@ -17,16 +17,16 @@
     },
     {
       "artifact_paths": [],
-      "canonical_sha256": "7d35c27aab77f790d90107d30b278cf725f1994e008bcf16e1651674dd92c189",
+      "canonical_sha256": "ec69fd81892d5333367788a44bb7cf2a6ef4fe81e1e7efa19ddd9b48a60166be",
       "certificate_paths": [],
       "id": "V02",
       "label": "VERIFIED",
       "recheck_commands": [
         "python3 -m unittest discover -s tests -v"
       ],
-      "row_text": "| V02 | The full Python `unittest` suite passes with no failures in a **git checkout** (`575` cases, all run). Without a matching git top level (source archive without ``.git``, or the same tree nested inside another repository), the same command **fails 2** cases that need this project's git history: the committed audit replay (`test_audit_checkers.test_committed_audit_replays`) and the current-tree hash check (`test_implementation_hashes.test_current_tree_passes`), and **skips 6** cases that need the same history | `python3 -m unittest discover -s tests -v` |",
+      "row_text": "| V02 | The full Python `unittest` suite passes with no failures in a **git checkout** (`582` cases, all run). Without a matching git top level (source archive without ``.git``, or the same tree nested inside another repository), the same command **fails 2** cases that need this project's git history: the committed audit replay (`test_audit_checkers.test_committed_audit_replays`) and the current-tree hash check (`test_implementation_hashes.test_current_tree_passes`), and **skips 6** cases that need the same history | `python3 -m unittest discover -s tests -v` |",
       "source_ids": [],
-      "statement": "The full Python `unittest` suite passes with no failures in a **git checkout** (`575` cases, all run). Without a matching git top level (source archive without ``.git``, or the same tree nested inside another repository), the same command **fails 2** cases that need this project's git history: the committed audit replay (`test_audit_checkers.test_committed_audit_replays`) and the current-tree hash check (`test_implementation_hashes.test_current_tree_passes`), and **skips 6** cases that need the same history"
+      "statement": "The full Python `unittest` suite passes with no failures in a **git checkout** (`582` cases, all run). Without a matching git top level (source archive without ``.git``, or the same tree nested inside another repository), the same command **fails 2** cases that need this project's git history: the committed audit replay (`test_audit_checkers.test_committed_audit_replays`) and the current-tree hash check (`test_implementation_hashes.test_current_tree_passes`), and **skips 6** cases that need the same history"
     },
     {
       "artifact_paths": [],
@@ -1781,6 +1781,26 @@
       "statement": "Uniformly repartitioning fixed scores with the archived tie-free aggregates into five folds of 27 gives fold-mean variance 8074160673/121396806159200. The constructed issue #82 profile has different squared win counts and attains its own exact maximum 437/440."
     },
     {
+      "artifact_paths": [
+        "registries/readout-feasibility.json"
+      ],
+      "canonical_sha256": "4986a38c02b2a70713194afcf10a101d85117da5b074f38f4cdbefc98bc1f7b3",
+      "certificate_paths": [
+        "registries/readout-feasibility.json"
+      ],
+      "id": "V54",
+      "label": "VERIFIED",
+      "recheck_commands": [
+        "python3 -m unittest tests.test_readout_feasibility -v"
+      ],
+      "row_text": "| V54 | VERIFIED | For the four invented changing-selection readings in V50, fitting any single constant selection and conversion curve to the entire vector requires a maximum absolute error between 0.008499241 and 0.008499242 under a probability channel, or between 0.001586417 and 0.001586418 with a shared raw offset. | `python3 -m unittest tests.test_readout_feasibility -v` · [Calibration tradeoff and scope](docs/research/readout-feasibility.md) · [Rational witnesses](registries/readout-feasibility.json) · S189–S192. Fixed synthetic vector. No assay or mechanism validated. |",
+      "source_ids": [
+        "S189",
+        "S192"
+      ],
+      "statement": "For the four invented changing-selection readings in V50, fitting any single constant selection and conversion curve to the entire vector requires a maximum absolute error between 0.008499241 and 0.008499242 under a probability channel, or between 0.001586417 and 0.001586418 with a shared raw offset."
+    },
+    {
       "artifact_paths": [],
       "canonical_sha256": "ae586735364aca9218a28a29fb229c490d73480a6007260935983b4f8f53111b",
       "certificate_paths": [],
@@ -1810,9 +1830,9 @@
     "CONJECTURE": 28,
     "KNOWN": 50,
     "PROVEN": 0,
-    "VERIFIED": 51
+    "VERIFIED": 52
   },
-  "ledger_sha256": "fb680b0375d0444709beedfc0faae90312e81d82fee88953b3c7f732bdea577d",
+  "ledger_sha256": "8a3c300be861dc22bc2bb4ccc8a7e8f51eb69bd15ded3b40611240acce2639ad",
   "schema_version": 1,
   "source": "CLAIMS.md"
 }

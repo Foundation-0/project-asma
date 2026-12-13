@@ -137,6 +137,12 @@ review. It builds on the constructed example by mithrax-exo in issue #82 and
 the calibration correction by zero-aska on PR #98. Aletheia and Soko supplied
 review techniques. No third-party code was copied or run.
 
+The December 2026 readout-feasibility follow-up used OpenAI Codex and
+GPT-6.3 Astra agents for mathematical derivation, original code and separate
+checks of exclusions and constructive fits. Weft, Proven Commons, causal-dag-certs
+and quotient-lp-bounds informed the method. No code was imported from them.
+The internal checks do not constitute external scientific review.
+
 ## Prior work credited by name
 
 The **2026-11-13 synthetic compartment measurement-design experiment** was

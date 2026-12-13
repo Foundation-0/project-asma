@@ -2100,6 +2100,54 @@
       "takeaway": "Preserve the observed summary while testing whether the stronger claim still follows.",
       "limitations": "Assignment dual example. The Asma comparison uses original arithmetic. Apache-2.0 at this revision. No code reused.",
       "checked_on": "2026-12-12"
+    },
+    {
+      "id": "S189",
+      "title": "Weft assay parameter domain check, open PR 256",
+      "kind": "code",
+      "url": "https://github.com/Moissanite-Labs/weft/blob/eaa68ac13f7bac59210f81c7b568f1c83d3b12d3/weft/runtime/plasm/assay_gate.py#L78-L93",
+      "verification": "code_inspected",
+      "reviewed_via": "https://github.com/Moissanite-Labs/weft/blob/eaa68ac13f7bac59210f81c7b568f1c83d3b12d3/weft/runtime/plasm/assay_gate.py#L78-L93",
+      "locator": "anchored_assay_gate output checks",
+      "takeaway": "Check whether fitted values lie in their permitted model domain.",
+      "limitations": "Static inspection of proposed code. This two-point inverse does not establish the four-reading bounds. Apache-2.0 at this pin.",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "S190",
+      "title": "Proven Commons mission playbook on floating parameters, open PR 37",
+      "kind": "evidence_summary",
+      "url": "https://github.com/Proven-Commons/mission/blob/87f4cdf02ee40976e8b24f6c510e2c885de62703/playbook/empirical-solver-hazards.md#L14-L20",
+      "verification": "page_reviewed",
+      "reviewed_via": "https://github.com/Proven-Commons/mission/blob/87f4cdf02ee40976e8b24f6c510e2c885de62703/playbook/empirical-solver-hazards.md#L14-L20",
+      "locator": "Section 4, pinned nuisance parameters",
+      "takeaway": "Test the full alternative parameter range. The example itself comes from Asma.",
+      "limitations": "Proposed guidance, with no independent biological evidence. Only the idea was used.",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "S191",
+      "title": "Causal DAG certificates and attainable bounds",
+      "kind": "code",
+      "url": "https://github.com/Foundation-0/causal-dag-certs/blob/80b15ce06623ff44c17f75b2b0f1fc6e1cb0a7cf/docs/iv.md#L30-L45",
+      "verification": "code_inspected",
+      "reviewed_via": "https://github.com/Foundation-0/causal-dag-certs/blob/80b15ce06623ff44c17f75b2b0f1fc6e1cb0a7cf/docs/iv.md#L30-L45",
+      "locator": "Instrumental-variable certificates, endpoint witnesses and dual inequalities",
+      "takeaway": "Pair a bound valid for the whole competing family with an example attaining it.",
+      "limitations": "Static methods reference. The biological model here has different constraints. MIT at this revision.",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "S192",
+      "title": "Exact Farkas checker in quotient-lp-bounds, open PR 12",
+      "kind": "code",
+      "url": "https://github.com/Foundation-0/quotient-lp-bounds/blob/5e43a39dc50b6ac801940ebdd8b6a057063b3023/studies/reciprocal_scaling_sparse_farkas/verify_reciprocal_farkas.py#L933-L960",
+      "verification": "code_inspected",
+      "reviewed_via": "https://github.com/Foundation-0/quotient-lp-bounds/blob/5e43a39dc50b6ac801940ebdd8b6a057063b3023/studies/reciprocal_scaling_sparse_farkas/verify_reciprocal_farkas.py#L933-L960",
+      "locator": "verify_farkas_certificate_q, nonnegative linear combinations",
+      "takeaway": "Eliminate unknown coefficients using signed inequalities with checked multiplier signs.",
+      "limitations": "Proposed code read only. No repository-wide license assumed and no code copied or executed.",
+      "checked_on": "2026-12-12"
     }
   ]
 }
