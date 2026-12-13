@@ -15,7 +15,7 @@ reviewed unless explicitly stated. Software checks on **synthetic or fixture inp
 are VERIFIED for software behaviour only; they are **not** independently reproduced
 on study data and do not establish clinical performance.
 
-**Counts (2026-11-26):** PROVEN **0** · VERIFIED **50** · KNOWN **50** · CONJECTURE **28**
+**Counts (2026-11-29):** PROVEN **0** · VERIFIED **50** · KNOWN **50** · CONJECTURE **28**
 
 ---
 
@@ -34,7 +34,7 @@ execution context where noted in [AGENTS.md](AGENTS.md).
 | ID | Claim | Re-check |
 | --- | --- | --- |
 | V01 | Registry JSON schema and cross-references validate offline | `python3 tools/validate.py` |
-| V02 | The full Python `unittest` suite passes with no failures in a **git checkout** (`562` cases, all run). Without a matching git top level (source archive without ``.git``, or the same tree nested inside another repository), the same command **fails 2** cases that need this project's git history: the committed audit replay (`test_audit_checkers.test_committed_audit_replays`) and the current-tree hash check (`test_implementation_hashes.test_current_tree_passes`), and **skips 6** cases that need the same history | `python3 -m unittest discover -s tests -v` |
+| V02 | The full Python `unittest` suite passes with no failures in a **git checkout** (`566` cases, all run). Without a matching git top level (source archive without ``.git``, or the same tree nested inside another repository), the same command **fails 2** cases that need this project's git history: the committed audit replay (`test_audit_checkers.test_committed_audit_replays`) and the current-tree hash check (`test_implementation_hashes.test_current_tree_passes`), and **skips 6** cases that need the same history | `python3 -m unittest discover -s tests -v` |
 | V03 | **181** R test assertions pass on **synthetic fixtures** (41 input, 88 core, 52 model) | [Synthetic validation commands](docs/pilot-001-synthetic-validation.md#commands) |
 | V04 | Full **100-repeat** synthetic model pipeline completes on abstract fixtures | Same synthetic validation doc (pinned container) |
 | V05 | Source-adapter **19** R bridge assertions pass on **generated XLSX/matrix fixtures** | [Source-adapter commands](docs/pilot-001-source-adapter.md#commands-and-continuation) |
@@ -272,10 +272,10 @@ and do **not** substitute for study-data execution.
 
 | ID | Label | Statement | Evidence and limits |
 | --- | --- | --- | --- |
-| V49 | VERIFIED | Exact-rational search over 3,630 lattice nodes proves zero canonical unmodified C-terminal suffixes lie in [309.9772, 310.1273] Da for Scan 23848 peak #3, and the 173 retained peaks partition into four disjoint sets of 12, 8, 19 and 134 peaks | `python3 results/formal-synthesis-2026-11-13/verify.py`; `python3 -m unittest tests.test_formal_synthesis -v`. [Proof and report](results/formal-synthesis-2026-11-13/PROOF.md). The 19-peak set is read as a co-isolated ladder only as a hypothesis, not an identification; the spectrum link is not independent spectrum validation. |
+| V49 | VERIFIED | Exact-rational search over 3,630 lattice nodes proves zero canonical unmodified C-terminal suffixes lie in [309.9772, 310.1273] Da for Scan 23848 peak #3, and the 173 retained peaks partition into four disjoint sets of 12, 8, 19 and 134 peaks | `python3 results/formal-synthesis-2026-11-13/verify.py`; `python3 -m unittest tests.test_formal_synthesis -v`. [Proof and report](results/formal-synthesis-2026-11-13/PROOF.md). The independent verifier reconstructs the four peak-index sets and checks exact cardinalities, pairwise disjointness and full coverage. The 19-peak set is read as a co-isolated ladder only as a hypothesis, not an identification; the spectrum link is not independent spectrum validation. |
 | V50 | VERIFIED | On invented inputs, the PGL(2) Möbius cross-ratios CR4 = 9/7 and CR3 = 27/19 are exact invariants across all four Lean worlds, and the non-Möbius control r(p) = 6 + 10p breaks both (CR4 = 1431/1133) | `python3 -m unittest tests.test_expedition_study`; `python3 -I -O -B -W error studies/expedition-mobius-ropt/optimal_inertia_rank.py`. [Study note](studies/expedition-mobius-ropt/README.md). Cross-ratio claim only; the R_opt trial counts have no in-repo second checker and the trace-slack value is a first-order sufficient threshold, not an exact critical threshold. |
 | V51 | VERIFIED | The stdlib verifier replays the exact C15 monoid collapse, the 2341/30537 (7.67%) paralog-bleed bound at the (1/20, 3/8) design, and the 3-stage flag recovery of (r = 11, c1 = 1/7, a2 = 1/8) on canonical UniProt sequences Q86X02/Q01850 and synthetic fixtures | `python3 tools/verify_subspace_flag_paraneoplastic.py`; `python3 -m unittest discover -s tests -p "test_subspace_flag_paraneoplastic.py" -v`. [Record](docs/research/subspace-flag-paraneoplastic-gates-2026-11-13.md). Exact rational checks only; seeded-simulation figures in the record are not part of this row. |
-| V52 | VERIFIED | The stdlib verifier replays the synthetic floating-r_S = 19 continuum impossibility (discriminant -10199, half-gap below 1/60 on p in [1/20, 1]) with the 19/240 Farkas remedy and the 11/11-vs-8/11 causal MS2 tiebreak at 0 retained peak-intensity bytes | `python3 tools/verify_soko_asma_unlocks.py`; `python3 -m unittest tests.test_soko_asma_unlocks -v`. [Record](docs/research/soko-phase-transition-and-floating-rs-proofs.md). Synthetic fixtures only; no study data, no clinical result. |
+| V52 | VERIFIED | The stdlib verifier checks the synthetic floating-r_S = 19 continuum impossibility (discriminant -10199, half-gap below 1/60 on p in [1/20, 1]) with exact polynomial and both-sign-branch checks, replays the 19/240 Farkas remedy and the 10/10-static-to-10-vs-9 causal MS2 tiebreak, and confirms the 11/11 full-chimera negative control at 0 retained peak-intensity bytes | `python3 tools/verify_soko_asma_unlocks.py`; `python3 -m unittest tests.test_soko_asma_unlocks -v`. [Record](docs/research/soko-phase-transition-and-floating-rs-proofs.md). Synthetic fixtures only; no study data, no clinical result. |
 
 ## What this ledger does not claim
 

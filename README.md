@@ -201,8 +201,9 @@ hash is current or an allowlisted stale revision. Without a matching git top lev
 (for example a GitHub/Zenodo source archive, or the same archive unpacked inside
 another git repository), it prints an error and exits 1 because stale-hash
 detection needs this project's history; run it from a clone for claim **V07**.
-The unittest suite still passes in those cases but skips git-only cases (see
-**V02** in [CLAIMS.md](CLAIMS.md)).
+Without a matching git top level, the unittest suite runs the same cases but
+**fails 2** git-history checks and **skips 6** (see **V02** in
+[CLAIMS.md](CLAIMS.md)); run it from a clone for the passing result.
 
 The validator checks registry structure, cross-references, and local Markdown
 file/heading links. In a Git checkout it also checks that Git neither tracks nor

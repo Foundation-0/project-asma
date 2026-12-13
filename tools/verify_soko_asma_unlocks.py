@@ -15,6 +15,11 @@ import math
 from typing import Dict, List, Optional, Tuple
 
 
+def require(condition: bool, label: str) -> None:
+    if not condition:
+        raise RuntimeError(f"verification failed: {label}")
+
+
 @dataclass(frozen=True)
 class ScaffoldGateState:
     walls: int
@@ -334,20 +339,28 @@ def evaluate_ms2_static_vs_causal() -> Dict[str, object]:
     chimera_mzs = [mz for _, _, mz, _ in true_ions] + [357, 451, 339]
     neg_t = score_ms2_candidate_unlabelled(true_ions, chimera_mzs, m_plus_2h)
     neg_s = score_ms2_candidate_unlabelled(swap_ions, chimera_mzs, m_plus_2h)
+    separated = (
+        c1_t["static_p01_flow"] == c1_s["static_p01_flow"]
+        and c1_t["causal_p01_plus_flow"] > c1_s["causal_p01_plus_flow"]
+    )
+    ambiguous = (
+        neg_t["causal_p01_plus_flow"] == neg_s["causal_p01_plus_flow"]
+        and neg_s["diagnostic_rung_3_conserved"]
+    )
+    require(separated, "single-sided MS2 interferent is not separated")
+    require(ambiguous, "full-chimera MS2 negative control is not ambiguous")
     return {
         "intensity_bytes_retained": 0,
         "oracle_flags_used": 0,
         "single_sided_interferent_spectrum": {
             "true_target_candidate": c1_t,
             "dipeptide_swap_decoy": c1_s,
-            "separated_by_observable_rung_and_cnf": c1_t["static_p01_flow"] == c1_s["static_p01_flow"]
-            and c1_t["causal_p01_plus_flow"] > c1_s["causal_p01_plus_flow"],
+            "separated_by_observable_rung_and_cnf": separated,
         },
         "full_complementary_chimera_negative_control": {
             "true_target_candidate": neg_t,
             "dipeptide_swap_decoy": neg_s,
-            "ambiguous_tie_as_expected": neg_t["causal_p01_plus_flow"] == neg_s["causal_p01_plus_flow"]
-            and neg_s["diagnostic_rung_3_conserved"],
+            "ambiguous_tie_as_expected": ambiguous,
         },
     }
 
@@ -367,31 +380,87 @@ def lh_contrast_eps_star(p_low: Fraction, p_high: Fraction, r_c: Fraction, c_val
     return (d_low + d_high) / 4
 
 
+def _poly_add(left: List[int], right: List[int]) -> List[int]:
+    out = [0] * max(len(left), len(right))
+    for index, value in enumerate(left):
+        out[index] += value
+    for index, value in enumerate(right):
+        out[index] += value
+    return out
+
+
+def _poly_sub(left: List[int], right: List[int]) -> List[int]:
+    return _poly_add(left, [-value for value in right])
+
+
+def _poly_scale(poly: List[int], scalar: int) -> List[int]:
+    return [scalar * value for value in poly]
+
+
+def _poly_mul(left: List[int], right: List[int]) -> List[int]:
+    out = [0] * (len(left) + len(right) - 1)
+    for i, left_value in enumerate(left):
+        for j, right_value in enumerate(right):
+            out[i + j] += left_value * right_value
+    return out
+
+
+def _poly_eval_ascending(poly: List[int], value: Fraction) -> Fraction:
+    total = Fraction(0)
+    for coefficient in reversed(poly):
+        total = total * value + coefficient
+    return total
+
+
 def verify_floating_rs_continuum_impossibility() -> Dict[str, object]:
     lh_legacy_c25 = lh_contrast_eps_star(Fraction(1, 10), Fraction(2, 5), Fraction(11, 1), Fraction(1, 4))
     lh_legacy_c50 = lh_contrast_eps_star(Fraction(1, 10), Fraction(2, 5), Fraction(6, 1), Fraction(1, 2))
     lh_opt_c25 = lh_contrast_eps_star(Fraction(1, 20), Fraction(3, 8), Fraction(11, 1), Fraction(1, 4))
     lh_opt_c50 = lh_contrast_eps_star(Fraction(1, 20), Fraction(3, 8), Fraction(6, 1), Fraction(1, 2))
 
-    factorization_ok = True
-    for num in range(1, 21):
-        p = Fraction(num, 20)
-        lhs = q_total_resistant(p, Fraction(19, 1), Fraction(0, 1)) - q_total_resistant(
-            p, Fraction(11, 1), Fraction(1, 4)
-        )
-        rhs = (14 * p - 1) * (1 - p) / (4 * (18 * p + 1) * (10 * p + 1))
-        if lhs != rhs or abs(lhs) / 2 >= Fraction(1, 60):
-            factorization_ok = False
+    # Ascending coefficient lists. Cross-multiplication checks the rational
+    # identity exactly, rather than inferring it from finitely many samples.
+    q19_num, q19_den = [0, 19], [1, 18]
+    q1125_num, q1125_den = [1, 43], [4, 40]
+    lhs_num = _poly_sub(_poly_mul(q19_num, q1125_den), _poly_mul(q1125_num, q19_den))
+    lhs_den = _poly_mul(q19_den, q1125_den)
+    factor_num = _poly_mul([-1, 14], [1, -1])
+    factor_den = _poly_scale(_poly_mul([1, 18], [1, 10]), 4)
+    factorization_ok = lhs_num == factor_num and lhs_den == factor_den
+    require(factorization_ok, "floating-r_S rational factorization")
 
-    discriminant = (-169) * (-169) - 4 * 570 * 17
+    # On p in [1/20, 1], the denominator is positive. The numerator changes
+    # sign at p = 1/14, so the absolute-value bound needs both sign branches.
+    denominator_positive = all(coefficient > 0 for coefficient in lhs_den)
+    require(denominator_positive, "floating-r_S denominator positivity")
+    a_poly = _poly_mul([1, 18], [1, 10])
+    positive_branch = _poly_sub(_poly_scale(a_poly, 2), _poly_scale(factor_num, 15))
+    negative_branch = _poly_add(_poly_scale(a_poly, 2), _poly_scale(factor_num, 15))
+    discriminant = positive_branch[1] ** 2 - 4 * positive_branch[2] * positive_branch[0]
+    positive_branch_ok = positive_branch[2] > 0 and discriminant < 0
+    require(positive_branch_ok, "floating-r_S positive-numerator branch")
+    p_low, crossing = Fraction(1, 20), Fraction(1, 14)
+    negative_branch_at_lower = _poly_eval_ascending(negative_branch, p_low)
+    negative_branch_ok = (
+        negative_branch[1] > 0
+        and 2 * negative_branch[2] > 0
+        and negative_branch_at_lower > 0
+    )
+    require(negative_branch_ok, "floating-r_S negative-numerator branch")
+    require(_poly_eval_ascending(factor_num, crossing) == 0, "floating-r_S exact crossing")
+
     edge_at_1_20 = abs(
-        q_total_resistant(Fraction(1, 20), Fraction(19, 1), Fraction(0, 1))
-        - q_total_resistant(Fraction(1, 20), Fraction(11, 1), Fraction(1, 4))
+        q_total_resistant(p_low, Fraction(19, 1), Fraction(0, 1))
+        - q_total_resistant(p_low, Fraction(11, 1), Fraction(1, 4))
     ) / 2
+    continuum_ok = edge_at_1_20 == Fraction(1, 80) and edge_at_1_20 < Fraction(1, 60)
+    require(continuum_ok, "floating-r_S continuum half-gap bound")
 
     p_fail, p_pass = Fraction(1, 25), Fraction(1, 26)
     quad_1_25 = 125 * p_fail * p_fail + 328 * p_fail - 13
     quad_1_26 = 125 * p_pass * p_pass + 328 * p_pass - 13
+    require(quad_1_25 == Fraction(8, 25), "remedy A failing witness")
+    require(quad_1_26 == Fraction(-135, 676), "remedy A passing witness")
 
     # Float approximation only (sampled, not exact): the eps_star values below
     # are display estimates; every exact claim rests on the Fraction quantities.
@@ -404,6 +473,7 @@ def verify_floating_rs_continuum_impossibility() -> Dict[str, object]:
         return round((y1 - (k1 * rs_star / (k1 * rs_star + 1.0))) / 2.0, 6)
 
     two_ch_margin = u_newly_converted(Fraction(1, 20), Fraction(11, 1), Fraction(1, 4)) / 2
+    require(two_ch_margin == Fraction(19, 240), "remedy B Farkas margin")
     return {
         "pinned_s16_lh_bounds": {
             "legacy_1_10_2_5_C25": f"{lh_legacy_c25.numerator}/{lh_legacy_c25.denominator}",
@@ -415,8 +485,12 @@ def verify_floating_rs_continuum_impossibility() -> Dict[str, object]:
             "witness_r_S": 19,
             "algebraic_factorization_verified": factorization_ok,
             "edge_eps_at_1_20": f"{edge_at_1_20.numerator}/{edge_at_1_20.denominator}",
+            "exact_crossing_p": f"{crossing.numerator}/{crossing.denominator}",
+            "negative_branch_quadratic_coeffs": list(reversed(negative_branch)),
+            "negative_branch_value_at_1_20": f"{negative_branch_at_lower.numerator}/{negative_branch_at_lower.denominator}",
+            "positivity_quadratic_coeffs": list(reversed(positive_branch)),
             "positivity_quadratic_discriminant": discriminant,
-            "continuum_sup_strictly_below_1_over_60": discriminant < 0 and edge_at_1_20 < Fraction(1, 60),
+            "continuum_sup_strictly_below_1_over_60": continuum_ok,
         },
         "cure_a_single_channel_threshold_with_p0_1_5": {
             "at_p_1_25_quadratic_val": f"{quad_1_25.numerator}/{quad_1_25.denominator}",
