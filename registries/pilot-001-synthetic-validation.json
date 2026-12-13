@@ -307,6 +307,16 @@
     "tools/run_synthetic_pipeline.R": "c590a990b897b94beb9d0bc34b1018939812c08b39f305645fe941aea217fa9b",
     "tools/run_synthetic_pipeline.py": "9bf188f68a36665332f22459f2acb1e779ded7242d9b8a2d7083733e96b894ea"
   },
+  "implementation_hash_drift": {
+    "tools/build_synthetic_runtime.py": {
+      "allowed_recorded_hash": "c4d23cb949ebca11f5a0eec3633f9b096f33b8b8eac75792b7ea8b60c6703e5b",
+      "git_commit": "5026273dfb757b6ee0acab6c1887b7c1a826993d"
+    },
+    "tests/test_synthetic_runtime.py": {
+      "allowed_recorded_hash": "5709358fd3160e455e08c140ac42fb71bd452d81e02d367b577925dca77dd716",
+      "git_commit": "2c9d68acb26c7c112d3f485e98abf832bcd0f6be"
+    }
+  },
   "integration": {
     "clinical_reference_comparison_performed": false,
     "complete_prediction_coverage": true,
