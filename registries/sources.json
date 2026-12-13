@@ -2052,6 +2052,54 @@
       "takeaway": "Merged optional scalar bindings preserve input source, meaning, units, basis, context and uncertainty metadata; existing reaction/intervention and restricted SBML work provide bounded synthetic capabilities.",
       "limitations": "No uncertainty propagation or automatic biological applicability. SBML units are not checked; missing ovarian kinetics stay missing. MIT/Rohan Arun attribution retained; no new code adoption or model execution in this assessment.",
       "checked_on": "2026-11-12"
+    },
+    {
+      "id": "S185",
+      "title": "C20 constructed rank profile and partition claims by mithrax-exo",
+      "kind": "data_documentation",
+      "url": "https://github.com/Foundation-0/project-asma/issues/82#issuecomment-6850429857",
+      "verification": "page_reviewed",
+      "reviewed_via": "https://github.com/Foundation-0/project-asma/issues/82#issuecomment-6850429857",
+      "locator": "Section 1, calibrated Ferrers row widths and five-fold margins, 2026-11-13",
+      "takeaway": "The public mathematical example permits an independent check of its moments and unconstrained maximum.",
+      "limitations": "Only the numerical construction is used. Its historical score attribution and simulation frequencies are unverified.",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "S186",
+      "title": "Calibration and attribution review of the November partition note by zero-aska",
+      "kind": "evidence_summary",
+      "url": "https://github.com/Foundation-0/project-asma/pull/98#discussion_r4562480272",
+      "verification": "page_reviewed",
+      "reviewed_via": "https://github.com/Foundation-0/project-asma/pull/98#discussion_r4562480272",
+      "locator": "Calibration review and adjacent comments 4562480294 and 4562480305",
+      "takeaway": "The calibration uncertainty differs from the archived aggregate. An original fold history is still needed for attribution.",
+      "limitations": "An internal review observation. The December arithmetic checks the discrepancy independently.",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "S187",
+      "title": "Aletheia metric attribution rule, open PR 152",
+      "kind": "code",
+      "url": "https://github.com/Foundation-0/aletheia/blob/1be179e6b58eb0976ab236da5e11141b8b63fb6c/evidence/track-s20d-claim-to-witness-tomography/claim_witness_checker.py#L502-L529",
+      "verification": "code_inspected",
+      "reviewed_via": "https://github.com/Foundation-0/aletheia/blob/1be179e6b58eb0976ab236da5e11141b8b63fb6c/evidence/track-s20d-claim-to-witness-tomography/claim_witness_checker.py#L502-L529",
+      "locator": "Claim and measured subject in _check_metric_attribution",
+      "takeaway": "Separate evidence for the claimed experiment from evidence on another object.",
+      "limitations": "Static inspection of a proposed rule. The checker relies on supplied metadata. Apache-2.0 at this revision. No code reused.",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "S188",
+      "title": "Soko objective-preserving negative control",
+      "kind": "code",
+      "url": "https://github.com/ahrazzle/soko/blob/3cecb8373a8d06486b034bd1ba052d3db8cb75b1/tests/test_precision_must_fail_controls.py#L143-L161",
+      "verification": "code_inspected",
+      "reviewed_via": "https://github.com/ahrazzle/soko/blob/3cecb8373a8d06486b034bd1ba052d3db8cb75b1/tests/test_precision_must_fail_controls.py#L143-L161",
+      "locator": "test_sum_preserving_shift_breaks_feasibility_only",
+      "takeaway": "Preserve the observed summary while testing whether the stronger claim still follows.",
+      "limitations": "Assignment dual example. The Asma comparison uses original arithmetic. Apache-2.0 at this revision. No code reused.",
+      "checked_on": "2026-12-12"
     }
   ]
 }

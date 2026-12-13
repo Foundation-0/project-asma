@@ -6,6 +6,12 @@
 
 |**Verification status:** Section 1 inputs are frozen certificate values. Sections 2-3 numbers (partition extrema, null tails, Kruskal-Wallis sensitivities) are author-reported and **unverified**: no generator, checker, Ferrers matrix, or witnesses are committed, so they do not yet meet this repo's replay standard for sampled claims. They are recorded as leads for C20, not as verified results. Novelty `N0`.
 
+**12 December follow-up.** The [aggregate calculation](research/c20-partition-moments.md)
+checks a public construction from issue #82. It establishes the unconstrained
+maximum in §2 for that constructed table only. The table's squared win counts
+differ from those implied by the archived score aggregates. The other extrema,
+sampled tails and separator results above retain their original evidence status.
+
 ## 1. Frozen Cohort Inputs
 
 From `results/auroc-provenance-20261113/certificate.json`, the discovery cohort comprises `n = 135` (`52` refractory, `83` sensitive, `4,316` cross-class pairs, `3,491` concordant, `825` discordant, `0` ties, pooled pair fraction `3,491 / 4,316`, DeLong `SE = 0.0377839462852535`, DeLong 95% CI `[0.7347956137938536, 0.8829059617390471]`, stratified 2,000-resample bootstrap 95% CI `[0.7309951343836887, 0.8760484244670992]`, bootstrap seed `20261113`).

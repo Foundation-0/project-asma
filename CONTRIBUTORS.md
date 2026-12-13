@@ -131,6 +131,12 @@ work through Project Asma #64 and Virtual Human #7, with source links and the
 original authorship preserved. Website and artificial-input checks do not
 establish new research results or clinical benefit.
 
+The December 2026 C20 calculation used OpenAI Codex with GPT-6.3 Astra
+for implementation, a separate centered-variance calculation, and internal
+review. It builds on the constructed example by mithrax-exo in issue #82 and
+the calibration correction by zero-aska on PR #98. Aletheia and Soko supplied
+review techniques. No third-party code was copied or run.
+
 ## Prior work credited by name
 
 The **2026-11-13 synthetic compartment measurement-design experiment** was
