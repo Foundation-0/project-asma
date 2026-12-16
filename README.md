@@ -10,7 +10,7 @@ permitted contribution across histotypes — reproductions, open-data analyses,
 methods, curated resources, and negative results — under the project's data and
 claim-label rules.
 
-**Website:** [foundation-0.github.io/project-asma](https://foundation-0.github.io/project-asma/)
+**Website:** [project-asma.fdn0.org](https://project-asma.fdn0.org/)
 
 **Research only.** This repository is not clinical advice, a diagnostic service,
 or clinical decision support. Reproduction does not establish a new classifier,
